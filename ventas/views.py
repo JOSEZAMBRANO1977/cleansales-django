@@ -25,6 +25,7 @@ def index(request):
             resumen = {
                 "filas_originales": 0,
                 "filas_limpias": 0,
+                "filas_descartadas": 0,
                 "total_ventas": 0.0,
                 "registros": [],
             }
