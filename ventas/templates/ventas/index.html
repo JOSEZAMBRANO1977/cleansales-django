@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,11 +8,48 @@
 </head>
 <body>
   <h1>CleanSales</h1>
-  <p>Resumen de muestra procesado con <code>pandas</code>:</p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="archivo">Subir archivo (.csv o .xlsx):</label>
+    <input id="archivo" type="file" name="archivo" accept=".csv,.xlsx,.xls" required>
+    <button type="submit">Procesar</button>
+  </form>
+
+  {% if error %}
+    <p style="color: red;">Error: {{ error }}</p>
+  {% endif %}
+
+  <p>Origen: <strong>{{ origen }}</strong></p>
   <ul>
     <li>Filas originales: {{ resumen.filas_originales }}</li>
     <li>Filas limpias: {{ resumen.filas_limpias }}</li>
+    <li>Filas descartadas: {{ resumen.filas_descartadas }}</li>
     <li>Total ventas: {{ resumen.total_ventas }}</li>
   </ul>
+
+  {% if resumen.registros %}
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fila in resumen.registros %}
+          <tr>
+            <td>{{ fila.producto }}</td>
+            <td>{{ fila.cantidad }}</td>
+            <td>{{ fila.precio }}</td>
+            <td>{{ fila.subtotal }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
 </body>
 </html>
+

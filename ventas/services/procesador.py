@@ -25,10 +25,17 @@ def procesar_dataframe_ventas(df: pd.DataFrame) -> dict:
         limpio["subtotal"] = limpio["cantidad"] * limpio["precio"]
         total_ventas = float(limpio["subtotal"].sum())
     else:
-        limpio = limpio.dropna(how="all").drop_duplicates()
-        total_ventas = 0.0
+        requeridas = {"producto", "cantidad", "precio"}
+        faltantes = sorted(requeridas - set(limpio.columns))
+        if faltantes:
+                  raise ValueError(
+                      f"Faltan columnas requeridas: {', '.join(faltantes)}. "
+                      "Usa producto, cantidad y precio."
+        )
 
-    return {
+        
+
+    return {"filas_descartadas": max(filas_originales - len(limpio), 0),
         "filas_originales": filas_originales,
         "filas_limpias": len(limpio),
         "total_ventas": round(total_ventas, 2),
