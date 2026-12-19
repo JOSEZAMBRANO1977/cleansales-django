@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 
@@ -35,12 +36,12 @@ def procesar_dataframe_ventas(df: pd.DataFrame) -> dict:
     }
 
 
-def procesar_archivo_ventas(ruta_archivo) -> dict:
-    nombre = str(ruta_archivo).lower()
+def procesar_archivo_ventas(archivo) -> dict:
+    nombre = str(getattr(archivo, "name", archivo)).lower()
     if nombre.endswith(".csv"):
-        df = pd.read_csv(ruta_archivo)
+        df = pd.read_csv(archivo)
     elif nombre.endswith((".xlsx", ".xls")):
-        df = pd.read_excel(ruta_archivo, engine="openpyxl")
+        df = pd.read_excel(archivo, engine="openpyxl")
     else:
         raise ValueError("Formato no soportado. Usa CSV o XLSX.")
     return procesar_dataframe_ventas(df)
